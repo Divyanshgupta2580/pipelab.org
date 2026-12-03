@@ -18,7 +18,7 @@ howto_steps:
   - name: Restart Continue
     text: Restart the IDE host so Continue picks up the wrapped configuration. Undo the wrap with pipelock continue remove.
   - name: Verify
-    text: Run pipelock discover to confirm Continue's MCP servers report protected.
+    text: Run pipelock discover to check Continue's MCP config. Because a config file only shows what is configured rather than what the client actually launched, a correctly wrapped server reports unconfirmed and discover exits 1 (see the v3.8 upgrade guide at /learn/pipelock-v380-upgrade/).
 faq:
   - q: "What does Pipelock do for Continue.dev?"
     a: "Continue.dev is MCP-native. When each MCP server in your Continue config is launched through pipelock mcp proxy, every tool call, tool response, tool description, and tool-list payload is scanned for credential leaks, prompt injection, tool poisoning, and chain attacks. With receipt signing configured and the recorder writing successfully, decisions produce chained Ed25519 action receipts that an operator can verify after the fact. Set require_receipts where forwarding must depend on that record."
@@ -188,7 +188,7 @@ Start with `balanced.yaml` to see what gets flagged. Switch to `claude-code.yaml
 
 ## Verify
 
-`pipelock discover` reports MCP servers across every IDE it knows about, including Continue.dev. Once the wrap is in place (by installer or by hand), every server should show as protected.
+`pipelock discover` reports MCP servers across every IDE it knows about, including Continue.dev. Since Pipelock v3.8, a correctly wrapped server in a config file reports as `unconfirmed` and `discover` exits `1`, because a config file shows what is configured rather than what the client actually launched — see the [v3.8 upgrade guide](/learn/pipelock-v380-upgrade/) and the [discover reference](https://github.com/pipelab-org/pipelock/blob/main/docs/cli/discover.md) for details.
 
 ## Action receipts
 

@@ -57,7 +57,7 @@ pipelock jetbrains install
 # Restart your JetBrains IDE
 ```
 
-Verify protection with `pipelock discover`.
+Run `pipelock discover` to check your JetBrains config. Since Pipelock v3.8, a correctly wrapped server in a config file reports as `unconfirmed` and `discover` exits `1`, because a config file shows what is configured rather than what the client actually launched — see the [v3.8 upgrade guide](/learn/pipelock-v380-upgrade/) or the [discover reference](https://github.com/pipelab-org/pipelab/blob/main/docs/cli/discover.md) for details.
 
 ## What Gets Scanned
 
